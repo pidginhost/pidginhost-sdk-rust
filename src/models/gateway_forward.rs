@@ -24,7 +24,7 @@ pub struct GatewayForward {
     pub allowed_sources: Option<serde_json::Value>,
     #[serde(rename = "target")]
     pub target: Box<models::GatewayForwardTarget>,
-    /// Always false: the target sees the gateway's address.
+    /// True: the target sees the client's address. False: it sees the gateway's address.
     #[serde(rename = "preserve_client_ip")]
     pub preserve_client_ip: bool,
     #[serde(rename = "enabled")]

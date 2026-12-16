@@ -11,29 +11,29 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KubeVersionEnum : * `1.35.10` - 1.35.10 * `1.36.6` - 1.36.6
-/// * `1.35.10` - 1.35.10 * `1.36.6` - 1.36.6
+/// KubeVersionEnum : * `1.35.11` - 1.35.11 * `1.36.7` - 1.36.7
+/// * `1.35.11` - 1.35.11 * `1.36.7` - 1.36.7
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum KubeVersionEnum {
-    #[serde(rename = "1.35.10")]
-    Variant13510,
-    #[serde(rename = "1.36.6")]
-    Variant1366,
+    #[serde(rename = "1.35.11")]
+    Variant13511,
+    #[serde(rename = "1.36.7")]
+    Variant1367,
 
 }
 
 impl std::fmt::Display for KubeVersionEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match self {
-            Self::Variant13510 => write!(f, "1.35.10"),
-            Self::Variant1366 => write!(f, "1.36.6"),
+            Self::Variant13511 => write!(f, "1.35.11"),
+            Self::Variant1367 => write!(f, "1.36.7"),
         }
     }
 }
 
 impl Default for KubeVersionEnum {
     fn default() -> KubeVersionEnum {
-        Self::Variant13510
+        Self::Variant13511
     }
 }
 

@@ -16,12 +16,24 @@ pub struct ServerMonitoring {
     /// Email the account when this server stops unexpectedly or its host stops responding. Free.
     #[serde(rename = "enabled")]
     pub enabled: bool,
+    /// Email when CPU usage stays above this percent for 10 minutes. Null turns it off.
+    #[serde(rename = "cpu_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub cpu_percent: Option<Option<i32>>,
+    /// Email when memory usage stays above this percent for 10 minutes. Null turns it off.
+    #[serde(rename = "ram_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub ram_percent: Option<Option<i32>>,
+    /// Email when outbound traffic stays above this many Mbps for 10 minutes. Null turns it off.
+    #[serde(rename = "net_out_mbps", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub net_out_mbps: Option<Option<i32>>,
 }
 
 impl ServerMonitoring {
     pub fn new(enabled: bool) -> ServerMonitoring {
         ServerMonitoring {
             enabled,
+            cpu_percent: None,
+            ram_percent: None,
+            net_out_mbps: None,
         }
     }
 }

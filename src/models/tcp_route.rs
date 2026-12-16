@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TcpRoute : Serializer for TCPRoute resources with port validation.
+/// TcpRoute : A Service route owns one public port for its protocol.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TcpRoute {
     #[serde(rename = "id")]
@@ -20,7 +20,7 @@ pub struct TcpRoute {
     pub name: String,
     #[serde(rename = "namespace", skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
-    /// External port to expose (blocked: 22, 6443, 50000, 50001)
+    /// External port to expose and open on the public IP firewall
     #[serde(rename = "port")]
     pub port: i32,
     /// Name of the backend Kubernetes Service
@@ -43,7 +43,7 @@ pub struct TcpRoute {
 }
 
 impl TcpRoute {
-    /// Serializer for TCPRoute resources with port validation.
+    /// A Service route owns one public port for its protocol.
     pub fn new(id: i32, name: String, port: i32, backend_service_name: String, backend_service_port: i32, status_ready: Option<bool>, status_message: String, created: String, updated: String) -> TcpRoute {
         TcpRoute {
             id,

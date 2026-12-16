@@ -4,8 +4,8 @@
 
 | Name | Value |
 |---- | -----|
-| Variant13510 | 1.35.10 |
-| Variant1366 | 1.36.6 |
+| Variant13511 | 1.35.11 |
+| Variant1367 | 1.36.7 |
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

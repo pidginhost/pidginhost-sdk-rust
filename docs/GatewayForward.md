@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **public_ports** | [**models::GatewayPortRange**](GatewayPortRange.md) |  | [readonly]
 **allowed_sources** | Option<**serde_json::Value**> |  | [readonly]
 **target** | [**models::GatewayForwardTarget**](GatewayForwardTarget.md) |  | [readonly]
-**preserve_client_ip** | **bool** | Always false: the target sees the gateway's address. | [readonly]
+**preserve_client_ip** | **bool** | True: the target sees the client's address. False: it sees the gateway's address. | [readonly]
 **enabled** | **bool** |  | [readonly]
 **comment** | **String** |  | [readonly]
 **changed_revision** | **i32** |  | [readonly]

@@ -976,7 +976,7 @@ pub async fn kubernetes_clusters_encryption_retrieve(configuration: &configurati
     }
 }
 
-/// Create new HTTPRoute
+/// Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
 pub async fn kubernetes_clusters_httproutes_create(configuration: &configuration::Configuration, cluster_id: i32, http_route_request: models::HttpRouteRequest) -> Result<models::HttpRoute, Error<KubernetesClustersHttproutesCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -2128,7 +2128,7 @@ pub async fn kubernetes_clusters_pool_removal_journals_retrieve(configuration: &
     }
 }
 
-/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+/// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 pub async fn kubernetes_clusters_port_forwards_create(configuration: &configuration::Configuration, cluster_id: i32, k8s_port_forward_request: models::K8sPortForwardRequest) -> Result<models::K8sPortForward, Error<KubernetesClustersPortForwardsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -2175,7 +2175,7 @@ pub async fn kubernetes_clusters_port_forwards_create(configuration: &configurat
     }
 }
 
-/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+/// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 pub async fn kubernetes_clusters_port_forwards_destroy(configuration: &configuration::Configuration, cluster_id: i32, id: &str) -> Result<(), Error<KubernetesClustersPortForwardsDestroyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -2210,7 +2210,7 @@ pub async fn kubernetes_clusters_port_forwards_destroy(configuration: &configura
     }
 }
 
-/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+/// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 pub async fn kubernetes_clusters_port_forwards_list(configuration: &configuration::Configuration, cluster_id: i32, page: Option<i32>) -> Result<models::PaginatedK8sPortForwardList, Error<KubernetesClustersPortForwardsListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -2259,7 +2259,7 @@ pub async fn kubernetes_clusters_port_forwards_list(configuration: &configuratio
     }
 }
 
-/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+/// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 pub async fn kubernetes_clusters_port_forwards_partial_update(configuration: &configuration::Configuration, cluster_id: i32, id: &str, patched_k8s_port_forward_request: Option<models::PatchedK8sPortForwardRequest>) -> Result<models::K8sPortForward, Error<KubernetesClustersPortForwardsPartialUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -2307,7 +2307,7 @@ pub async fn kubernetes_clusters_port_forwards_partial_update(configuration: &co
     }
 }
 
-/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+/// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 pub async fn kubernetes_clusters_port_forwards_retrieve(configuration: &configuration::Configuration, cluster_id: i32, id: &str) -> Result<models::K8sPortForward, Error<KubernetesClustersPortForwardsRetrieveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -2353,7 +2353,7 @@ pub async fn kubernetes_clusters_port_forwards_retrieve(configuration: &configur
     }
 }
 
-/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+/// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 pub async fn kubernetes_clusters_port_forwards_update(configuration: &configuration::Configuration, cluster_id: i32, id: &str, k8s_port_forward_request: models::K8sPortForwardRequest) -> Result<models::K8sPortForward, Error<KubernetesClustersPortForwardsUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -3059,7 +3059,7 @@ pub async fn kubernetes_clusters_talos_version_upgrade_create(configuration: &co
     }
 }
 
-/// Create new TCPRoute
+/// Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
 pub async fn kubernetes_clusters_tcproutes_create(configuration: &configuration::Configuration, cluster_id: i32, tcp_route_request: models::TcpRouteRequest) -> Result<models::TcpRoute, Error<KubernetesClustersTcproutesCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -3106,7 +3106,7 @@ pub async fn kubernetes_clusters_tcproutes_create(configuration: &configuration:
     }
 }
 
-/// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+/// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 pub async fn kubernetes_clusters_tcproutes_destroy(configuration: &configuration::Configuration, cluster_id: i32, id: &str) -> Result<(), Error<KubernetesClustersTcproutesDestroyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -3141,7 +3141,7 @@ pub async fn kubernetes_clusters_tcproutes_destroy(configuration: &configuration
     }
 }
 
-/// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+/// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 pub async fn kubernetes_clusters_tcproutes_list(configuration: &configuration::Configuration, cluster_id: i32, page: Option<i32>) -> Result<models::PaginatedTcpRouteList, Error<KubernetesClustersTcproutesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -3238,7 +3238,7 @@ pub async fn kubernetes_clusters_tcproutes_partial_update(configuration: &config
     }
 }
 
-/// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+/// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 pub async fn kubernetes_clusters_tcproutes_retrieve(configuration: &configuration::Configuration, cluster_id: i32, id: &str) -> Result<models::TcpRoute, Error<KubernetesClustersTcproutesRetrieveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -3333,9 +3333,10 @@ pub async fn kubernetes_clusters_tcproutes_update(configuration: &configuration:
 }
 
 /// Toggle cloud VM access for this cluster.
-pub async fn kubernetes_clusters_toggle_cloud_vm_access_create(configuration: &configuration::Configuration, id: &str) -> Result<models::ToggleCloudVmAccessResponse, Error<KubernetesClustersToggleCloudVmAccessCreateError>> {
+pub async fn kubernetes_clusters_toggle_cloud_vm_access_create(configuration: &configuration::Configuration, id: &str, toggle_cloud_vm_access_request: Option<models::ToggleCloudVmAccessRequest>) -> Result<models::ToggleCloudVmAccessResponse, Error<KubernetesClustersToggleCloudVmAccessCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_id = id;
+    let p_body_toggle_cloud_vm_access_request = toggle_cloud_vm_access_request;
 
     let uri_str = format!("{}/api/kubernetes/clusters/{id}/toggle-cloud-vm-access/", configuration.base_path, id=crate::apis::urlencode(p_path_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
@@ -3351,6 +3352,7 @@ pub async fn kubernetes_clusters_toggle_cloud_vm_access_create(configuration: &c
         };
         req_builder = req_builder.header("Authorization", value);
     };
+    req_builder = req_builder.json(&p_body_toggle_cloud_vm_access_request);
 
     let req = req_builder.build()?;
     let resp = configuration.client.execute(req).await?;
@@ -3377,7 +3379,7 @@ pub async fn kubernetes_clusters_toggle_cloud_vm_access_create(configuration: &c
     }
 }
 
-/// Create new UDPRoute
+/// Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
 pub async fn kubernetes_clusters_udproutes_create(configuration: &configuration::Configuration, cluster_id: i32, udp_route_request: models::UdpRouteRequest) -> Result<models::UdpRoute, Error<KubernetesClustersUdproutesCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -3424,7 +3426,7 @@ pub async fn kubernetes_clusters_udproutes_create(configuration: &configuration:
     }
 }
 
-/// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+/// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 pub async fn kubernetes_clusters_udproutes_destroy(configuration: &configuration::Configuration, cluster_id: i32, id: &str) -> Result<(), Error<KubernetesClustersUdproutesDestroyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -3459,7 +3461,7 @@ pub async fn kubernetes_clusters_udproutes_destroy(configuration: &configuration
     }
 }
 
-/// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+/// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 pub async fn kubernetes_clusters_udproutes_list(configuration: &configuration::Configuration, cluster_id: i32, page: Option<i32>) -> Result<models::PaginatedUdpRouteList, Error<KubernetesClustersUdproutesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -3556,7 +3558,7 @@ pub async fn kubernetes_clusters_udproutes_partial_update(configuration: &config
     }
 }
 
-/// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+/// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 pub async fn kubernetes_clusters_udproutes_retrieve(configuration: &configuration::Configuration, cluster_id: i32, id: &str) -> Result<models::UdpRoute, Error<KubernetesClustersUdproutesRetrieveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;

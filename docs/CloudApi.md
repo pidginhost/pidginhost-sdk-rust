@@ -131,6 +131,7 @@ Method | HTTP request | Description
 [**cloud_servers_detach_ipv6_create**](CloudApi.md#cloud_servers_detach_ipv6_create) | **POST** /api/cloud/servers/{id}/detach-ipv6/ | 
 [**cloud_servers_list**](CloudApi.md#cloud_servers_list) | **GET** /api/cloud/servers/ | 
 [**cloud_servers_modify_package_create**](CloudApi.md#cloud_servers_modify_package_create) | **POST** /api/cloud/servers/{id}/modify-package/ | 
+[**cloud_servers_monitoring_events_list**](CloudApi.md#cloud_servers_monitoring_events_list) | **GET** /api/cloud/servers/{id}/monitoring/events/ | 
 [**cloud_servers_monitoring_retrieve**](CloudApi.md#cloud_servers_monitoring_retrieve) | **GET** /api/cloud/servers/{id}/monitoring/ | 
 [**cloud_servers_monitoring_update**](CloudApi.md#cloud_servers_monitoring_update) | **PUT** /api/cloud/servers/{id}/monitoring/ | 
 [**cloud_servers_partial_update**](CloudApi.md#cloud_servers_partial_update) | **PATCH** /api/cloud/servers/{id}/ | 
@@ -4065,12 +4066,43 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## cloud_servers_monitoring_events_list
+
+> models::PaginatedMonitoringEventList cloud_servers_monitoring_events_list(id, page)
+
+
+List this server's monitoring alerts, newest first.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **i32** | A unique integer value identifying this virtual machine. | [required] |
+**page** | Option<**i32**> | A page number within the paginated result set. |  |
+
+### Return type
+
+[**models::PaginatedMonitoringEventList**](PaginatedMonitoringEventList.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## cloud_servers_monitoring_retrieve
 
 > models::ServerMonitoring cloud_servers_monitoring_retrieve(id)
 
 
-Show whether monitoring alerts are on for this server.
+Show whether monitoring alerts are on for this server and its usage alert thresholds.
 
 ### Parameters
 
@@ -4100,7 +4132,7 @@ Name | Type | Description  | Required | Notes
 > models::ServerMonitoring cloud_servers_monitoring_update(id, server_monitoring_request)
 
 
-Turn monitoring alerts on or off. Only an active server can change it.
+Turn monitoring alerts on or off and set usage alert thresholds. Omitted thresholds stay as they are; turning monitoring off clears them. Only an active server can change it.
 
 ### Parameters
 

@@ -11,14 +11,14 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// PatchedUdpRouteRequest : Serializer for UDPRoute resources with port validation.
+/// PatchedUdpRouteRequest : A Service route owns one public port for its protocol.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PatchedUdpRouteRequest {
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "namespace", skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
-    /// External port to expose
+    /// External port to expose and open on the public IP firewall
     #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
     pub port: Option<i32>,
     /// Name of the backend Kubernetes Service
@@ -33,7 +33,7 @@ pub struct PatchedUdpRouteRequest {
 }
 
 impl PatchedUdpRouteRequest {
-    /// Serializer for UDPRoute resources with port validation.
+    /// A Service route owns one public port for its protocol.
     pub fn new() -> PatchedUdpRouteRequest {
         PatchedUdpRouteRequest {
             name: None,

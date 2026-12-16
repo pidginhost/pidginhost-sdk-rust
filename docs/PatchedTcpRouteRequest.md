@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | Option<**String**> |  | [optional]
 **namespace** | Option<**String**> |  | [optional]
-**port** | Option<**i32**> | External port to expose (blocked: 22, 6443, 50000, 50001) | [optional]
+**port** | Option<**i32**> | External port to expose and open on the public IP firewall | [optional]
 **backend_service_name** | Option<**String**> | Name of the backend Kubernetes Service | [optional]
 **backend_service_port** | Option<**i32**> | Port of the backend Service | [optional]
 **backend_namespace** | Option<**String**> | Namespace of the backend Service | [optional][default to default]

@@ -321,7 +321,7 @@ pub async fn domain_domain_check_availability_retrieve(configuration: &configura
     }
 }
 
-/// Update a contact on this domain using a saved DomainRegistrant.
+/// Update a contact from a saved registrant. The current address must confirm email changes.
 pub async fn domain_domain_contacts_create(configuration: &configuration::Configuration, domain: &str, contacts_update_request: models::ContactsUpdateRequest) -> Result<models::ContactsUpdateResponse, Error<DomainDomainContactsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_domain = domain;
